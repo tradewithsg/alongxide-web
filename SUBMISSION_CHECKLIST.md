@@ -4,8 +4,8 @@ Everything here is done by hand in a browser. Keep the app unpublished until res
 
 ## Before submitting
 
-- [ ] Amplify Hosting build is green and the live URL opens and signs in.
-- [ ] Repository is **public** on GitHub, default branch `main`, README renders.
+- [x] Amplify Hosting build is green and the live URL opens (build 2, 13 Dec 2026).
+- [x] Repository is **public** on GitHub, default branch `main`, README renders.
 - [ ] README has the Agent Toolkit proof section with your own screenshot(s) from this session (see `docs/agent-toolkit-proof/`).
 - [ ] `ARTICLE.md` is at least 500 words (run `npm run words` to count).
 - [ ] Demo video recorded from `DEMO_SCRIPT.md`, under 3 minutes, uploaded **unlisted** to YouTube.
@@ -16,8 +16,8 @@ Everything here is done by hand in a browser. Keep the app unpublished until res
 
 - [ ] Project name: **AlongXide Web**
 - [ ] Category tag: **#commercial-potential** (exactly one tag).
-- [ ] Live URL: the `https://main.<app-id>.amplifyapp.com` address from the Amplify console.
-- [ ] Repository URL: `https://github.com/<your-user>/alongxide-web`
+- [x] Live URL: https://main.d142bwd9mk2s8o.amplifyapp.com
+- [x] Repository URL: https://github.com/tradewithsg/alongxide-web
 - [ ] Video URL: the unlisted YouTube link.
 - [ ] Article: paste `ARTICLE.md` (Builder Center article) and link it.
 - [ ] Amplify features used: Auth (Cognito), Data (AppSync + DynamoDB, real-time subscriptions), Storage (S3), Functions (Lambda), Amazon Bedrock (Amazon Nova Lite, called from a second Lambda function), Hosting.

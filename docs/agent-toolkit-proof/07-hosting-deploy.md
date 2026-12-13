@@ -35,3 +35,10 @@ and npm 11 had recorded the bundled `2.8.0` instead. Reproduced locally with
 Fix: regenerated the lock file with `npx npm@10.9.9 install --package-lock-only`. The only
 change is eight added nested entries; no version moved. `npm ci --dry-run` now passes under
 both npm 10.9.9 and npm 11.1.0. Build spec unchanged apart from the Node 22 pin added earlier.
+
+## Build 2: green
+
+Triggered automatically by the push of the lock fix at 05:48 UTC; the branch URL served the
+built app seven minutes later. The bundle points at the branch's own backend (a second Cognito
+user pool and AppSync API, separate from the sandbox), exactly as `gen2-hosting.md` describes:
+each branch deploys its own backend. Live at https://main.d142bwd9mk2s8o.amplifyapp.com.

@@ -15,7 +15,7 @@ and the **`aws-amplify` skill from the Agent Toolkit for AWS**. Category: `#comm
 > This repository and app are original work created for the hackathon and were not
 > published anywhere before judging. Payments are simulated; no real money moves.
 
-- Live app: _added after the first Amplify Hosting deploy_
+- Live app: https://main.d142bwd9mk2s8o.amplifyapp.com (AWS Amplify Hosting, us-east-1)
 - Demo video: _unlisted link added at submission_
 - Article: [ARTICLE.md](ARTICLE.md)
 
