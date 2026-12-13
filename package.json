@@ -1,0 +1,38 @@
+{
+  "name": "alongxide-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "oxlint",
+    "typecheck": "tsc -b --noEmit && tsc -p amplify --noEmit",
+    "check:config": "node scripts/check-public-config.mjs",
+    "sandbox": "ampx sandbox --once",
+    "sandbox:watch": "ampx sandbox",
+    "sandbox:delete": "ampx sandbox delete",
+    "words": "node -e \"const t=require('fs').readFileSync('ARTICLE.md','utf8');console.log(t.split(/\\s+/).filter(Boolean).length+' words in ARTICLE.md')\""
+  },
+  "dependencies": {
+    "@aws-amplify/ui-react": "^6.15.8",
+    "aws-amplify": "^6.22.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@aws-amplify/backend": "^1.25.1",
+    "@aws-amplify/backend-cli": "^1.10.1",
+    "@types/aws-lambda": "^8.10.165",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  },
+  "description": "AlongXide Web: diaspora errand ordering for Nigeria with escrow and live tracking, built on AWS Amplify Gen 2.",
+  "license": "MIT"
+}

@@ -1,0 +1,18 @@
+{
+  "_source": "https://api.sparrko.com/api/config",
+  "_fetchedAt": "2026-12-13T03:30:52.167Z",
+  "_note": "Read-only snapshot of the public AlongXide configuration. Only the fee and reward rules are used by this app; see amplify/shared/fee-rules.ts.",
+  "fees": {
+    "requester_fee_pct": 1.5,
+    "runner_fee_pct": 2,
+    "min_fee_ngn": 0,
+    "campus_min_fee_ngn": 0
+  },
+  "min_runner_reward_ngn": 500,
+  "campus_min_runner_reward_ngn": 300,
+  "needed_by_max_days": 30,
+  "dispute_window_days": 7,
+  "after_sales_window_days": 14,
+  "support_email": "support@alongxide.com",
+  "web_app_url": "https://alongxide.com/app/"
+}
