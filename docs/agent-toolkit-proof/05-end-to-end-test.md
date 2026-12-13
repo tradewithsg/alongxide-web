@@ -1,0 +1,24 @@
+# Proof: end-to-end test against the sandbox backend
+
+13 December 2026, local Vite dev server pointed at the sandbox `amplify_outputs.json`,
+driven from the Claude Code browser pane. Two accounts created through the app's own
+Authenticator sign-up (email verification codes typed by the user).
+
+| Step | Actor | Result |
+|---|---|---|
+| Sign up + confirm | Efe (London) | Cognito user pool, `preferred_username` captured as the display name |
+| Dashboard | Efe | `observeQuery()` connected; empty state shown |
+| Fee quote while typing | Efe | `quoteFees` Lambda via AppSync: budget ₦15,000 + reward ₦2,000 → fee ₦255, escrow ₦17,255, runner payout ₦1,960 |
+| AI draft | Efe | Failed: Claude Haiku 4.5 not yet enabled in the account (first call must come from the Bedrock console, as `gen2-ai.md` warns). Form worked by hand. |
+| Post errand | Efe | `Errand` + first `StatusEvent` created; redirected to the docket |
+| Fund escrow (simulated) | Efe | status `FUNDED`; second stamp appeared on the timeline through the subscription within ~4 s |
+| Sign up + confirm | Osas (Benin City) | second account, auto-signed-in after confirmation |
+| Runner console | Osas | funded job listed under "Open jobs" |
+| Accept job | Osas | cross-owner update allowed by `allow.authenticated().to(['read','update'])`; job moved to "My jobs" |
+| At the market | Osas | status `SHOPPING` |
+| Receipt photo + on my way | Osas | `uploadData` PUT to the S3 bucket returned 200; `StatusEvent.photoPath` set; `getUrl()` presigned image rendered (320×200) |
+| Delivered | Osas | status `DELIVERED`; requester-side message "Waiting for Efe (London) to confirm" |
+| Confirm delivery | Efe | status `COMPLETED`; final stamp "₦1,960 released to Osas (Benin City)"; errand moved to "Finished" |
+
+Fix found by the test: timeline photos used `loading="lazy"` and never requested while below
+the fold; switched to eager loading (commit e2426e6).
