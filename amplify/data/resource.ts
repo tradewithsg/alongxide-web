@@ -106,7 +106,7 @@ const schema = a.schema({
       systemPrompt: [
         'You turn a short errand request from someone sending help to family or friends in Nigeria into a structured errand.',
         'Return a concise title (max 60 characters), the Nigerian city, the market or area if mentioned,',
-        'whether delivery is inside a university campus, a shopping list where each item is one string like "2 x Garri (big bag)",',
+        'whether delivery is inside a university campus, a shopping list where each item is one plain string such as 2 x Garri (big bag),',
         'and a rough item budget in whole naira if you can estimate one from current Nigerian prices (otherwise 0).',
         'Never invent a city: if none is given, use an empty string.',
       ].join(' '),
