@@ -96,8 +96,9 @@ export function NewErrand({ me, onCreated }: { me: Me; onCreated: (id: string) =
     }
     setAi({ busy: true, message: null, ok: false });
     try {
-      const { data, errors } = await client.generations.parseErrand({ text: d.text });
+      const { data, errors } = await client.queries.draftErrand({ text: d.text });
       if (errors?.length || !data) throw new Error(errors?.[0]?.message ?? 'Empty response');
+      if (data.error) throw new Error(data.error);
       const items = (data.items ?? []).filter((x): x is string => Boolean(x && x.trim()));
       setD((prev) => ({
         ...prev,

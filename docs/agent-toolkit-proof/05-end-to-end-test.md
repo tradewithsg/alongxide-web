@@ -9,7 +9,7 @@ Authenticator sign-up (email verification codes typed by the user).
 | Sign up + confirm | Efe (London) | Cognito user pool, `preferred_username` captured as the display name |
 | Dashboard | Efe | `observeQuery()` connected; empty state shown |
 | Fee quote while typing | Efe | `quoteFees` Lambda via AppSync: budget ₦15,000 + reward ₦2,000 → fee ₦255, escrow ₦17,255, runner payout ₦1,960 |
-| AI draft | Efe | Failed: Claude Haiku 4.5 not yet enabled in the account (first call must come from the Bedrock console, as `gen2-ai.md` warns). Form worked by hand. |
+| AI draft | Efe | Failed with the generic AppSync mapping-template error. Real cause found afterwards in the Bedrock console as admin: Anthropic models are blocked for this account's country. Fixed by moving to Amazon Nova Lite, see `06-bedrock-model-swap.md`. Form worked by hand. |
 | Post errand | Efe | `Errand` + first `StatusEvent` created; redirected to the docket |
 | Fund escrow (simulated) | Efe | status `FUNDED`; second stamp appeared on the timeline through the subscription within ~4 s |
 | Sign up + confirm | Osas (Benin City) | second account, auto-signed-in after confirmation |

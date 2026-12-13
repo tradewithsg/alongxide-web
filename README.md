@@ -22,7 +22,7 @@ and the **`aws-amplify` skill from the Agent Toolkit for AWS**. Category: `#comm
 ## What it does
 
 1. **Describe the errand.** Free text, the way you would text a cousin. An optional AI step
-   (Amazon Bedrock, Claude Haiku 4.5 through the Amplify AI Kit) turns it into a title, city,
+   (Amazon Nova Lite on Amazon Bedrock, called from a Lambda function) turns it into a title, city,
    market and shopping list. Everything stays editable.
 2. **See the real cost before paying.** A Lambda function applies AlongXide's published rules:
    1.5% requester fee on budget plus reward, 2% runner fee on the reward, minimum reward
@@ -46,7 +46,8 @@ Browser (React 19 + Vite + TypeScript, @aws-amplify/ui-react Authenticator)
    │     ├── Errand, StatusEvent models  → Amazon DynamoDB tables
    │     ├── subscriptions (observeQuery) → live timeline and job board
    │     ├── quoteFees custom query      → AWS Lambda  amplify/functions/fee-quote/
-   │     └── parseErrand generation route → Amazon Bedrock (Claude Haiku 4.5)
+   │     └── draftErrand custom query    → AWS Lambda  amplify/functions/parse-errand/
+   │                                          → Amazon Bedrock (Amazon Nova Lite, Converse API)
    │
    └── Amazon S3 bucket                    amplify/storage/resource.ts  (receipts/<errandId>/…)
 
@@ -63,7 +64,7 @@ for the backend and `npm run build` for the Vite frontend.
 | **Real-time** | `src/components/Timeline.tsx`, `src/pages/*.tsx` | `observeQuery()` subscriptions drive the timeline, the requester dashboard and the runner job board. |
 | **Functions** (Lambda) | `amplify/functions/fee-quote/`, `amplify/shared/fee-rules.ts` | `quoteFees` custom query; pure fee maths shared with the UI. |
 | **Storage** (S3) | `amplify/storage/resource.ts`, `src/lib/actions.ts` | Receipt photos under `receipts/*`, shown with `getUrl()` in the timeline. |
-| **AI Kit** (Bedrock) | `parseErrand` generation route | Free text to structured errand. Optional; the form works without it. |
+| **Bedrock** (through Functions) | `amplify/functions/parse-errand/` | `draftErrand` custom query; tool use on Amazon Nova Lite turns free text into a structured errand. Optional; the form works without it. |
 | **Hosting** | `amplify.yml` | Git-based CI/CD, backend and frontend in one build. |
 
 ### Fee rules
@@ -101,11 +102,22 @@ Other scripts: `npm run typecheck` (frontend and backend), `npm run check:config
 
 ### The optional AI step
 
-`parseErrand` calls Claude Haiku 4.5 on Amazon Bedrock in the deployment region. Bedrock
-enables most models on first use, but a model sold through AWS Marketplace needs a one-time
-call from the Bedrock console playground first. If the model is not enabled the button shows
-a clear message and the rest of the form works as normal. Bedrock is pay-per-token (a few
-naira per call); everything else in this app sits inside the AWS free tier at demo volumes.
+`draftErrand` is a custom query backed by the `parse-errand` Lambda function, which calls
+Amazon Nova Lite on Amazon Bedrock through the Converse API. The model answers by filling in a
+tool schema, so the output is already structured, and the handler validates every field before
+returning it. The IAM grant in `backend.ts` allows `bedrock:InvokeModel` on Amazon Nova models
+only; change `BEDROCK_MODEL_ID` in `amplify/functions/parse-errand/resource.ts` to try another.
+
+Why not the Amplify AI Kit's `a.generation()` route? It only accepts Anthropic models, and this
+AWS account (registered in Nigeria) gets `Access to Anthropic models is not allowed from
+unsupported countries` from Bedrock. The first version of this app used that route; the swap is
+recorded in `docs/agent-toolkit-proof/06-bedrock-model-swap.md`. A new AWS account can start with a Bedrock
+"tokens per day" quota of zero, which surfaces as `ThrottlingException: Too many tokens per day`
+on the very first call; raise it in Service Quotas (Amazon Bedrock) and no redeploy is needed.
+If the model call fails for any reason the button shows a plain message and the rest of the
+form works as normal. Bedrock is
+pay-per-token (a fraction of a naira per draft on Nova Lite); everything else in this app sits
+inside the AWS free tier at demo volumes.
 
 ## Deploy with Amplify Hosting
 

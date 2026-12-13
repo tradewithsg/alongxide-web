@@ -20,7 +20,7 @@ Everything here is done by hand in a browser. Keep the app unpublished until res
 - [ ] Repository URL: `https://github.com/<your-user>/alongxide-web`
 - [ ] Video URL: the unlisted YouTube link.
 - [ ] Article: paste `ARTICLE.md` (Builder Center article) and link it.
-- [ ] Amplify features used: Auth (Cognito), Data (AppSync + DynamoDB, real-time subscriptions), Storage (S3), Functions (Lambda), AI Kit (Bedrock generation route), Hosting.
+- [ ] Amplify features used: Auth (Cognito), Data (AppSync + DynamoDB, real-time subscriptions), Storage (S3), Functions (Lambda), Amazon Bedrock (Amazon Nova Lite, called from a second Lambda function), Hosting.
 - [ ] Agent Toolkit: state that the `aws-amplify` skill from `aws/agent-toolkit-for-aws` was used, link the proof section.
 
 ## After results

@@ -36,10 +36,16 @@ percent runner fee on the reward, and a minimum reward of 500 naira in town or 3
 Those numbers are read, read-only, from AlongXide's public configuration endpoint and
 snapshotted in the repository, with a build-time check that warns if they drift.
 
-The optional stretch was the part I expected to be hardest and turned out to be the shortest
-file: an `a.generation()` route in the same schema that sends free text to Claude Haiku 4.5 on
-Amazon Bedrock and returns a title, a city, a market and a shopping list. Describe the errand
-the way you would text a cousin, press one button, and the form fills itself.
+The optional stretch was the part I expected to be hardest, and it was the only part that
+changed shape. The first version was an `a.generation()` route in the same schema, sending free
+text to Claude Haiku 4.5 on Amazon Bedrock. It deployed cleanly and failed on the first call.
+The Bedrock console gave the real reason: Anthropic models cannot be invoked from an account
+registered in Nigeria. The skill's AI reference is explicit that generation routes accept only
+Anthropic models, so instead of fighting it the AI step became a small Lambda function behind a
+custom query, calling Amazon Nova Lite through the Bedrock Converse API. The model answers by
+filling in a tool schema, so the output arrives already structured, and the handler checks every
+field before the form sees it. Same button, same result: describe the errand the way you would
+text a cousin, and the title, city, market and shopping list fill themselves.
 
 ## Building with the Agent Toolkit for AWS
 

@@ -1,5 +1,6 @@
 import { type ClientSchema, a, defineData } from '@aws-amplify/backend';
 import { feeQuote } from '../functions/fee-quote/resource';
+import { parseErrand } from '../functions/parse-errand/resource';
 
 /**
  * AlongXide Web data model (AWS AppSync + Amazon DynamoDB).
@@ -8,8 +9,8 @@ import { feeQuote } from '../functions/fee-quote/resource';
  * StatusEvent  one entry on the errand's live timeline; the requester subscribes
  *              to these in real time with observeQuery()
  * quoteFees    custom query backed by the fee-quote Lambda function
- * parseErrand  optional AI step on Amazon Bedrock that turns free text into a
- *              structured errand (title, city, shopping list)
+ * draftErrand  custom query backed by the parse-errand Lambda function, which calls
+ *              Amazon Bedrock to turn free text into a structured errand
  *
  * Authorization: the owner (requester) has full access to their own rows; any
  * signed-in user may read errands and update them (runners accept and progress
@@ -99,30 +100,28 @@ const schema = a.schema({
     .handler(a.handler.function(feeQuote))
     .authorization((allow) => [allow.authenticated()]),
 
-  /** Optional AI step: free text -> structured errand, via Amazon Bedrock. */
-  parseErrand: a
-    .generation({
-      aiModel: a.ai.model('Claude Haiku 4.5'),
-      systemPrompt: [
-        'You turn a short errand request from someone sending help to family or friends in Nigeria into a structured errand.',
-        'Return a concise title (max 60 characters), the Nigerian city, the market or area if mentioned,',
-        'whether delivery is inside a university campus, a shopping list where each item is one plain string such as 2 x Garri (big bag),',
-        'and a rough item budget in whole naira if you can estimate one from current Nigerian prices (otherwise 0).',
-        'Never invent a city: if none is given, use an empty string.',
-      ].join(' '),
-      inferenceConfiguration: { maxTokens: 600, temperature: 0.2 },
-    })
+  /** Structured draft returned by the parse-errand Lambda function. */
+  ParsedErrand: a.customType({
+    title: a.string(),
+    city: a.string(),
+    area: a.string(),
+    isCampus: a.boolean(),
+    items: a.string().array(),
+    estimatedBudgetNgn: a.integer(),
+    /** Set instead of the fields above when the model call failed. */
+    error: a.string(),
+  }),
+
+  /**
+   * Optional AI step: free text -> structured errand, via Amazon Bedrock.
+   * A Lambda-backed query rather than a.generation(): the built-in generation
+   * route only accepts Anthropic models, which this account cannot invoke.
+   */
+  draftErrand: a
+    .query()
     .arguments({ text: a.string().required() })
-    .returns(
-      a.customType({
-        title: a.string(),
-        city: a.string(),
-        area: a.string(),
-        isCampus: a.boolean(),
-        items: a.string().array(),
-        estimatedBudgetNgn: a.integer(),
-      }),
-    )
+    .returns(a.ref('ParsedErrand'))
+    .handler(a.handler.function(parseErrand))
     .authorization((allow) => [allow.authenticated()]),
 });
 
