@@ -111,9 +111,12 @@ only; change `BEDROCK_MODEL_ID` in `amplify/functions/parse-errand/resource.ts` 
 Why not the Amplify AI Kit's `a.generation()` route? It only accepts Anthropic models, and this
 AWS account (registered in Nigeria) gets `Access to Anthropic models is not allowed from
 unsupported countries` from Bedrock. The first version of this app used that route; the swap is
-recorded in `docs/agent-toolkit-proof/06-bedrock-model-swap.md`. A new AWS account can start with a Bedrock
-"tokens per day" quota of zero, which surfaces as `ThrottlingException: Too many tokens per day`
-on the very first call; raise it in Service Quotas (Amazon Bedrock) and no redeploy is needed.
+recorded in `docs/agent-toolkit-proof/06-bedrock-model-swap.md`. A new AWS account can start with Bedrock quotas
+applied at zero in some regions, which surfaces as `ThrottlingException: Too many tokens per day`
+on the very first call. Service Quotas showed zero in us-east-1 for this account and full
+defaults in us-west-2, yet calls in us-west-2 were throttled the same way, so the restriction is
+account-wide and lifts only on AWS's side (support case or account age). `BEDROCK_REGION` on the
+function can redirect the call to another region if that ever helps.
 If the model call fails for any reason the button shows a plain message and the rest of the
 form works as normal. Bedrock is
 pay-per-token (a fraction of a naira per draft on Nova Lite); everything else in this app sits

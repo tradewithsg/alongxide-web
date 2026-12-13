@@ -76,3 +76,17 @@ quota, which a new AWS account starts with at a very low or zero applied value. 
 right (IAM, model id, Converse request all accepted); the account admin raises the quota in
 Service Quotas (Amazon Bedrock, "tokens per day" for the model) and the same deployment then
 works without a redeploy. The button shows the message as data in the meantime.
+
+## Attempt: call Bedrock in us-west-2 (did not help)
+
+Service Quotas, read as the account admin, showed every Amazon Nova Lite quota in us-east-1 with
+an applied account-level value of 0 (AWS default 5,760,000,000 tokens per day; 2,000 requests
+and 4,000,000 tokens per minute), and the daily token quota marked **Not adjustable**. The same
+page for us-west-2 showed the applied values equal to the defaults. The Lambda's Bedrock client was pointed at us-west-2 with `BEDROCK_REGION`, and the IAM
+statement's inference-profile ARN widened to any region of this account. Result, for both
+`us.amazon.nova-lite-v1:0` and the direct `amazon.nova-lite-v1:0` in us-west-2: the same
+`ThrottlingException: Too many tokens per day` on the first request. The displayed quota is not
+what the service enforces for this account; the restriction is account-wide and only AWS can
+lift it (support case, or the account ageing out of the new-account tier). The region override
+stays available but unset. The AI step is optional in the product and the app degrades to the
+hand-filled form.

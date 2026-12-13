@@ -19,5 +19,8 @@ export const parseErrand = defineFunction({
   memoryMB: 512,
   environment: {
     BEDROCK_MODEL_ID: 'us.amazon.nova-lite-v1:0',
+    // Optional: BEDROCK_REGION: 'us-west-2' sends the call to another region (the handler
+    // defaults to the function's own region). Tried against this account's zero quotas in
+    // us-east-1; the throttle turned out to be account-wide, so it is left unset.
   },
 });

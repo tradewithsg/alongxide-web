@@ -6,8 +6,12 @@ type Draft = NonNullable<Schema['draftErrand']['returnType']>;
 const MODEL_ID = process.env.BEDROCK_MODEL_ID ?? 'us.amazon.nova-lite-v1:0';
 const MAX_INPUT_CHARS = 2000;
 
-// Region comes from the Lambda environment (AWS_REGION). Adaptive retry per the Bedrock skill.
-const bedrock = new BedrockRuntimeClient({ maxAttempts: 3, retryMode: 'adaptive' });
+// BEDROCK_REGION may point the call at another region; unset means the function's own region.
+const bedrock = new BedrockRuntimeClient({
+  region: process.env.BEDROCK_REGION || undefined,
+  maxAttempts: 3,
+  retryMode: 'adaptive',
+});
 
 const SYSTEM_PROMPT = [
   'You turn a short errand request from someone sending help to family or friends in Nigeria into a structured errand.',

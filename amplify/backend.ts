@@ -32,16 +32,17 @@ const backend = defineBackend({
 const { cfnIdentityPool } = backend.auth.resources.cfnResources;
 cfnIdentityPool.allowUnauthenticatedIdentities = false;
 
-// The parse-errand function may invoke Amazon Nova models on Bedrock, in this
-// region directly or through a cross-region inference profile. Nothing else.
+// The parse-errand function may invoke Amazon Nova models on Bedrock, directly or
+// through a cross-region inference profile, in any region of this account (the
+// call goes to BEDROCK_REGION, see the function resource). Nothing else.
 const parseErrandFn = backend.parseErrand.resources.lambda;
-const { region, account } = Stack.of(parseErrandFn);
+const { account } = Stack.of(parseErrandFn);
 parseErrandFn.addToRolePolicy(
   new PolicyStatement({
     actions: ['bedrock:InvokeModel'],
     resources: [
       'arn:aws:bedrock:*::foundation-model/amazon.nova-*',
-      `arn:aws:bedrock:${region}:${account}:inference-profile/*.amazon.nova-*`,
+      `arn:aws:bedrock:*:${account}:inference-profile/*.amazon.nova-*`,
     ],
   }),
 );
