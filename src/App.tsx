@@ -88,7 +88,7 @@ const authComponents = {
 
 export default function App() {
   return (
-    <div className="auth-wrap-outer">
+    <div className="auth-wrap">
       <Authenticator
         loginMechanisms={['email']}
         signUpAttributes={['preferred_username']}
