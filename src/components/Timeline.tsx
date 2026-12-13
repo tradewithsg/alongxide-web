@@ -17,7 +17,7 @@ function ReceiptPhoto({ path }: { path: string }) {
     };
   }, [path]);
   if (!url) return null;
-  return <img className="event-photo" src={url} alt="Receipt photo uploaded by the runner" loading="lazy" />;
+  return <img className="event-photo" src={url} alt="Receipt photo uploaded by the runner" />;
 }
 
 /**
